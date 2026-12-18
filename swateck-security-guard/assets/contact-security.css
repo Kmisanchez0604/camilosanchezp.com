@@ -1,0 +1,15 @@
+.security-challenge {
+  border: 1px solid rgba(79, 163, 255, 0.2);
+  border-radius: 18px;
+  padding: 14px;
+  background: rgba(79, 163, 255, 0.06);
+}
+
+.contact-form .button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.form-note.form-error {
+  color: #ff9f9f;
+}

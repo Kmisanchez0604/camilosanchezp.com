@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+vendor/
+*.log
+wp-config.php
+wp-content/uploads/
+*.zip

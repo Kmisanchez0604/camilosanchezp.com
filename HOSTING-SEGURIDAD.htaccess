@@ -1,0 +1,32 @@
+# Reglas de endurecimiento para camilosanchezp.com
+# Usar en el .htaccess raiz si el plugin no puede escribir reglas del servidor.
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always unset X-Powered-By
+Header always unset X-Pingback
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set X-Permitted-Cross-Domain-Policies "none"
+Header always set Cross-Origin-Resource-Policy "same-origin"
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+Header always set Content-Security-Policy "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: data: blob:; frame-src 'self' https:; child-src 'self' https: blob:; worker-src 'self' blob:; media-src 'self' https: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https: mailto:; frame-ancestors 'self'; upgrade-insecure-requests"
+</IfModule>
+
+<IfModule mod_php.c>
+php_flag expose_php Off
+php_value session.cookie_httponly 1
+php_value session.cookie_samesite Lax
+</IfModule>
+
+<Files "xmlrpc.php">
+Require all denied
+</Files>
