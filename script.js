@@ -536,7 +536,9 @@ siteNav.querySelectorAll("a").forEach((link) => {
   });
 });
 
-document.querySelector(".contact-form").addEventListener("submit", (event) => {
+const contactForm = document.querySelector(".contact-form");
+
+contactForm?.addEventListener("submit", (event) => {
   if (window.swateckSecurity) return;
   event.preventDefault();
   const form = event.currentTarget;
@@ -553,7 +555,7 @@ document.querySelectorAll('a[href$=".pdf"], a[download]').forEach((link) => {
   link.addEventListener("click", () => trackEvent("CV", "Descargar o abrir PDF", link.href));
 });
 
-document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"], a[href*="wa.me"], a[href*="linkedin.com"]').forEach((link) => {
+document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"], a[href*="wa.me"], a[href*="linkedin.com"], a[href*="github.com"]').forEach((link) => {
   link.addEventListener("click", () => trackEvent("Contacto", "Click enlace", link.textContent.trim() || link.href));
 });
 
