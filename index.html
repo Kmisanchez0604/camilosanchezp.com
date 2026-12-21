@@ -38,7 +38,7 @@
     h1,h2,h3,p { margin-top:0; }
     h1 { max-width:720px; margin:18px 0 20px; font-size:clamp(48px,7vw,88px); line-height:.96; letter-spacing:-.075em; }
     h1 span { color:var(--blue); }
-    .hero-prefix { color:var(--text); }
+    .hero-prefix { color:var(--blue); }
     h2 { margin-bottom:16px; font-size:clamp(38px,5vw,64px); letter-spacing:-.06em; line-height:1; }
     h3 { margin-bottom:9px; font-size:21px; letter-spacing:-.03em; }
     .lead { max-width:660px; color:var(--muted); font-size:19px; line-height:1.7; }
@@ -54,7 +54,7 @@
     .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:34px; }
     .section-head p { max-width:440px; margin-bottom:0; color:var(--muted); line-height:1.6; }
     .type-line { display:inline-block; min-width:270px; color:var(--text); }
-    .hero-type { min-width:0; color:var(--cyan); }
+    .hero-type { min-width:0; color:var(--text); }
     .type-line:after { content:"|"; color:var(--text); animation:blink 1s infinite; }
     @keyframes blink { 50% { opacity:0; } }
     .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; width:100%; margin-top:48px; }
@@ -75,7 +75,7 @@
     .toggle-detail { border:0; padding:4px 0; background:transparent; color:var(--cyan); font-size:18px; transition:transform .3s ease; }
     .experience-card.open .toggle-detail { transform:rotate(90deg); }
     .detail { max-height:0; overflow:hidden; opacity:0; margin-top:0; padding-top:0; border-top:1px solid transparent; color:var(--muted); line-height:1.7; transition:max-height .45s ease,opacity .35s ease,margin .35s ease,padding .35s ease,border-color .35s ease; }
-    .experience-card.open .detail { max-height:360px; opacity:1; margin-top:18px; padding-top:17px; border-color:var(--line); }
+    .experience-card.open .detail { max-height:1000px; opacity:1; margin-top:18px; padding-top:17px; border-color:var(--line); }
     .detail-list { margin:0; padding-left:20px; }
     .detail-list li + li { margin-top:8px; }
     .company-link { color:var(--blue); text-decoration:underline; text-decoration-color:rgba(79,163,255,.35); text-underline-offset:3px; }
@@ -96,7 +96,8 @@
     .credential-meta small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.1em; }
     .credential-meta strong { display:block; margin-top:4px; color:var(--cyan); font-size:14px; }
     .credential-type { color:var(--blue); font-size:11px; font-weight:760; letter-spacing:.14em; text-transform:uppercase; }
-    .credential-icon { display:grid; place-items:center; width:38px; height:38px; margin-bottom:12px; border:1px solid rgba(141,225,255,.35); border-radius:12px; color:var(--cyan); font-size:18px; background:rgba(79,163,255,.1); }
+    .credential-icon { display:grid; place-items:center; width:38px; height:38px; margin-bottom:12px; border:1px solid rgba(141,225,255,.35); border-radius:12px; color:var(--cyan); font-size:18px; background:rgba(79,163,255,.1); overflow:hidden; }
+    .credential-icon img { width:22px; height:22px; object-fit:contain; }
     .credential h3 { margin-top:14px; }
     .issuer { color:var(--muted); font-size:14px; }
     .project img { display:block; width:100%; height:180px; object-fit:cover; border-bottom:1px solid var(--line); }
@@ -217,7 +218,7 @@
     function setupFilters(filterId, gridId) { const controls = [...document.querySelectorAll(`#${filterId} .filter`)]; const cards = [...document.querySelectorAll(`#${gridId} > *`)]; controls.forEach(control => control.addEventListener('click', () => { const filter = control.dataset.filter; controls.forEach(item => item.classList.toggle('active', item === control)); cards.forEach(card => card.style.display = filter === 'all' || card.dataset.category === filter ? '' : 'none'); })); }
     const credentialGrid = document.querySelector('#credentialGrid'); [...credentialGrid.children].sort((a, b) => Number(b.dataset.date || 0) - Number(a.dataset.date || 0)).forEach(card => credentialGrid.appendChild(card));
     setupFilters('credentialFilters','credentialGrid'); setupFilters('projectFilters','projectGrid');
-    const credentialIcons = { data:'▦', innovation:'✦', agile:'↗', software:'⌘', web:'<> ' }; document.querySelectorAll('.credential').forEach(card => { const icon = document.createElement('span'); icon.className = 'credential-icon'; icon.textContent = credentialIcons[card.dataset.category] || '◇'; card.querySelector('.credential-face:not(.credential-back)').prepend(icon); card.addEventListener('click', () => card.classList.toggle('is-flipped')); });
+    const credentialIcons = (title) => { const value = title.toLowerCase(); if (value.includes('especialización') || value.includes('ingeniería de software')) return 'assets/icons/graduation-cap.svg'; if (value.includes('python')) return 'assets/icons/python.svg'; if (value.includes('swift')) return 'assets/icons/swift.svg'; if (value.includes('sql')) return 'assets/icons/database.svg'; if (value.includes('scrum')) return 'assets/icons/scrumalliance.svg'; if (value.includes('git')) return 'assets/icons/git.svg'; if (value.includes('jupyter')) return 'assets/icons/jupyter.svg'; if (value.includes('docker')) return 'assets/icons/docker.svg'; if (value.includes('html')) return 'assets/icons/html5.svg'; if (value.includes('business intelligence')) return 'assets/icons/powerbi.svg'; if (value.includes('datos')) return 'assets/icons/database.svg'; if (value.includes('ia')) return 'assets/icons/microsoft.svg'; return 'assets/icons/database.svg'; }; document.querySelectorAll('.credential').forEach(card => { const icon = document.createElement('span'); icon.className = 'credential-icon'; const image = document.createElement('img'); image.src = credentialIcons(card.querySelector('.credential-face:not(.credential-back) h3').textContent); image.alt = ''; icon.append(image); card.querySelector('.credential-face:not(.credential-back)').prepend(icon); card.addEventListener('click', () => card.classList.toggle('is-flipped')); });
     const modal = document.querySelector('#modal'); const modalTitle = document.querySelector('#modalTitle'); const modalType = document.querySelector('#modalType'); const modalBody = document.querySelector('#modalBody');
     document.querySelectorAll('[data-modal-title]').forEach(card => card.addEventListener('click', () => { const isEnglish = document.documentElement.lang === 'en'; modalTitle.textContent = card.dataset.modalTitle; modalType.textContent = isEnglish ? (card.dataset.modalTypeEn || card.dataset.modalType) : card.dataset.modalType; modalBody.textContent = isEnglish ? (card.dataset.modalBodyEn || card.dataset.modalBody) : card.dataset.modalBody; modal.classList.add('open'); }));
     function closeModal() { modal.classList.remove('open'); } document.querySelector('.modal-close').addEventListener('click', closeModal); modal.addEventListener('click', event => { if (event.target === modal) closeModal(); }); document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
