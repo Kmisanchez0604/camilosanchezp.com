@@ -151,8 +151,8 @@
         <div class="nav-download-menu">
           <button class="nav-link nav-download" type="button" data-download-toggle aria-expanded="false">Descargar CV ↓</button>
           <div class="download-menu">
-            <a href="assets/CV-Jeisson-Camilo-Sanchez.pdf" download data-download-standard>CV visual (PDF)</a>
-            <a href="assets/Jeisson_Camilo_Sanchez_CV_ATS.pdf" download data-download-ats>CV ATS (PDF)</a>
+            <a href="assets/CV-Jeisson-Camilo-Sanchez.pdf" download data-download-standard data-download-en="assets/CV-Jeisson-Camilo-Sanchez-EN.pdf">CV visual (PDF)</a>
+            <a href="assets/Jeisson_Camilo_Sanchez_CV_ATS.pdf" download data-download-ats data-download-en="assets/Jeisson_Camilo_Sanchez_CV_ATS_EN.pdf">CV ATS (PDF)</a>
           </div>
         </div>
         <button class="nav-link language-toggle" type="button" data-language-toggle aria-label="Cambiar idioma">EN</button>
@@ -272,7 +272,7 @@
       function applyLanguage(lang) {
         const t = translations[lang]; document.documentElement.lang = lang;
         document.querySelectorAll('.nav-link[data-page]').forEach((node, index) => { node.textContent = t.nav[index]; });
-        set('.nav-download', t.download); set('[data-download-standard]', t.downloadVisual); set('[data-download-ats]', t.downloadAts); set('[data-language-toggle]', t.language); document.querySelector('[data-language-toggle]').setAttribute('aria-label', lang === 'en' ? 'Change language' : 'Cambiar idioma'); set('#home .eyebrow', t.homeEyebrow); set('.hero-prefix', t.homeTitle); set('#home .lead', t.homeLead); document.querySelectorAll('#home .stat span').forEach((node, index) => { node.textContent = t.stats[index]; }); document.querySelectorAll('.toggle-detail').forEach(node => node.setAttribute('aria-label', lang === 'en' ? 'View details' : 'Ver detalle'));
+        set('.nav-download', t.download); set('[data-download-standard]', t.downloadVisual); set('[data-download-ats]', t.downloadAts); document.querySelector('[data-download-standard]').setAttribute('href', lang === 'en' ? document.querySelector('[data-download-standard]').dataset.downloadEn : 'assets/CV-Jeisson-Camilo-Sanchez.pdf'); document.querySelector('[data-download-ats]').setAttribute('href', lang === 'en' ? document.querySelector('[data-download-ats]').dataset.downloadEn : 'assets/Jeisson_Camilo_Sanchez_CV_ATS.pdf'); set('[data-language-toggle]', t.language); document.querySelector('[data-language-toggle]').setAttribute('aria-label', lang === 'en' ? 'Change language' : 'Cambiar idioma'); set('#home .eyebrow', t.homeEyebrow); set('.hero-prefix', t.homeTitle); set('#home .lead', t.homeLead); document.querySelectorAll('#home .stat span').forEach((node, index) => { node.textContent = t.stats[index]; }); document.querySelectorAll('.toggle-detail').forEach(node => node.setAttribute('aria-label', lang === 'en' ? 'View details' : 'Ver detalle'));
         const experienceText = lang === 'en' ? {
           titles: ['Senior ICT Analyst','Automation & Improvement Lead','Senior Developer'], dates: ['2025 — Present','2019 — 2024','2013 — 2019'],
           details: [
