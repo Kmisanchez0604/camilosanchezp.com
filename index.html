@@ -25,14 +25,14 @@
     .nav-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
     .brand { display:flex; align-items:center; gap:11px; font-weight:760; letter-spacing:-.03em; white-space:nowrap; }
     .mark { display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--blue); border-radius:10px; color:var(--blue); font-size:12px; letter-spacing:.08em; }
-    .nav-links { display:flex; gap:4px; overflow:auto; align-items:center; }
+    .nav-links { display:flex; gap:4px; overflow:visible; align-items:center; }
     .nav-link { padding:10px 13px; border:0; border-radius:999px; color:var(--muted); background:transparent; font-size:13px; transition:.2s ease; white-space:nowrap; }
     .nav-link:hover,.nav-link.active { color:var(--text); background:rgba(79,163,255,.12); }
     .nav-download { margin-left:8px; border:1px solid var(--blue); color:var(--text); background:rgba(79,163,255,.12); }
     .nav-download-menu { position:relative; display:block; }
     .nav-download-menu > button { cursor:pointer; }
     .nav-download-menu.open .download-menu { display:grid; }
-    .download-menu { display:none; position:absolute; right:0; top:calc(100% + 8px); min-width:230px; padding:8px; border:1px solid var(--line); border-radius:14px; background:var(--bg-soft); box-shadow:var(--shadow); }
+    .download-menu { display:none; position:fixed; z-index:30; right:max(20px,calc((100vw - 1180px) / 2)); top:84px; min-width:230px; padding:8px; border:1px solid var(--line); border-radius:14px; background:var(--bg-soft); box-shadow:var(--shadow); }
     .download-menu a { display:block; padding:11px 12px; border-radius:9px; color:var(--muted); font-size:13px; }
     .download-menu a:hover { color:var(--text); background:rgba(79,163,255,.12); }
     .language-toggle { border:1px solid var(--line); min-width:42px; text-align:center; }
