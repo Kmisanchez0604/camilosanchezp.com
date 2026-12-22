@@ -30,9 +30,8 @@
     .nav-link:hover,.nav-link.active { color:var(--text); background:rgba(79,163,255,.12); }
     .nav-download { margin-left:8px; border:1px solid var(--blue); color:var(--text); background:rgba(79,163,255,.12); }
     .nav-download-menu { position:relative; display:block; }
-    .nav-download-menu > summary { list-style:none; }
-    .nav-download-menu > summary::-webkit-details-marker { display:none; }
-    .nav-download-menu[open] .download-menu { display:grid; }
+    .nav-download-menu > button { cursor:pointer; }
+    .nav-download-menu.open .download-menu { display:grid; }
     .download-menu { display:none; position:absolute; right:0; top:calc(100% + 8px); min-width:230px; padding:8px; border:1px solid var(--line); border-radius:14px; background:var(--bg-soft); box-shadow:var(--shadow); }
     .download-menu a { display:block; padding:11px 12px; border-radius:9px; color:var(--muted); font-size:13px; }
     .download-menu a:hover { color:var(--text); background:rgba(79,163,255,.12); }
@@ -149,13 +148,13 @@
         <button class="nav-link" data-page="portfolio">Proyectos</button>
         <button class="nav-link" data-page="about">Sobre mí</button>
         <button class="nav-link" data-page="contact">Contacto</button>
-        <details class="nav-download-menu">
-          <summary class="nav-link nav-download">Descargar CV ↓</summary>
+        <div class="nav-download-menu">
+          <button class="nav-link nav-download" type="button" data-download-toggle aria-expanded="false">Descargar CV ↓</button>
           <div class="download-menu">
             <a href="assets/CV-Jeisson-Camilo-Sanchez.pdf" download data-download-standard>CV visual (PDF)</a>
             <a href="assets/Jeisson_Camilo_Sanchez_CV_ATS.pdf" download data-download-ats>CV ATS (PDF)</a>
           </div>
-        </details>
+        </div>
         <button class="nav-link language-toggle" type="button" data-language-toggle aria-label="Cambiar idioma">EN</button>
       </nav>
     </div>
@@ -220,6 +219,12 @@
   <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-card"><button class="modal-close" aria-label="Cerrar">×</button><div class="eyebrow" id="modalType"></div><h2 id="modalTitle"></h2><p id="modalBody"></p></div></div>
   <script>
     const pages = [...document.querySelectorAll('.page')];
+    const downloadMenu = document.querySelector('.nav-download-menu');
+    const downloadToggle = document.querySelector('[data-download-toggle]');
+    function closeDownloadMenu() { downloadMenu.classList.remove('open'); downloadToggle.setAttribute('aria-expanded', 'false'); }
+    downloadToggle.addEventListener('click', event => { event.stopPropagation(); const open = downloadMenu.classList.toggle('open'); downloadToggle.setAttribute('aria-expanded', String(open)); });
+    document.addEventListener('click', event => { if (!downloadMenu.contains(event.target)) closeDownloadMenu(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDownloadMenu(); });
     const navLinks = [...document.querySelectorAll('[data-page]')];
     function showPage(id) { pages.forEach(page => page.classList.toggle('active', page.id === id)); document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active', link.dataset.page === id)); window.scrollTo({ top:0, behavior:'smooth' }); }
     navLinks.forEach(link => link.addEventListener('click', event => { event.preventDefault(); showPage(link.dataset.page); }));

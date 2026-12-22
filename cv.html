@@ -24,13 +24,13 @@
         </a>
         <div class="cv-actions">
           <a href="index.html">← Volver al portafolio</a>
-          <details class="cv-download-menu">
-            <summary class="cv-download-button">Descargar CV <span>↓</span></summary>
+          <div class="cv-download-menu">
+            <button class="cv-download-button" type="button" data-cv-download-toggle aria-expanded="false">Descargar CV <span>↓</span></button>
             <div class="cv-download-options">
               <a href="assets/CV-Jeisson-Camilo-Sanchez.pdf" download>CV visual (PDF)</a>
               <a href="assets/Jeisson_Camilo_Sanchez_CV_ATS.pdf" download>CV ATS (PDF)</a>
             </div>
-          </details>
+          </div>
         </div>
       </div>
     </header>
@@ -477,4 +477,12 @@
       </div>
     </footer>
   </body>
+  <script>
+    const cvDownloadMenu = document.querySelector('.cv-download-menu');
+    const cvDownloadToggle = document.querySelector('[data-cv-download-toggle]');
+    function closeCvDownloadMenu() { cvDownloadMenu.classList.remove('open'); cvDownloadToggle.setAttribute('aria-expanded', 'false'); }
+    cvDownloadToggle.addEventListener('click', event => { event.stopPropagation(); const open = cvDownloadMenu.classList.toggle('open'); cvDownloadToggle.setAttribute('aria-expanded', String(open)); });
+    document.addEventListener('click', event => { if (!cvDownloadMenu.contains(event.target)) closeCvDownloadMenu(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCvDownloadMenu(); });
+  </script>
 </html>
