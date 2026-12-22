@@ -29,6 +29,13 @@
     .nav-link { padding:10px 13px; border:0; border-radius:999px; color:var(--muted); background:transparent; font-size:13px; transition:.2s ease; white-space:nowrap; }
     .nav-link:hover,.nav-link.active { color:var(--text); background:rgba(79,163,255,.12); }
     .nav-download { margin-left:8px; border:1px solid var(--blue); color:var(--text); background:rgba(79,163,255,.12); }
+    .nav-download-menu { position:relative; display:block; }
+    .nav-download-menu > summary { list-style:none; }
+    .nav-download-menu > summary::-webkit-details-marker { display:none; }
+    .nav-download-menu[open] .download-menu { display:grid; }
+    .download-menu { display:none; position:absolute; right:0; top:calc(100% + 8px); min-width:230px; padding:8px; border:1px solid var(--line); border-radius:14px; background:var(--bg-soft); box-shadow:var(--shadow); }
+    .download-menu a { display:block; padding:11px 12px; border-radius:9px; color:var(--muted); font-size:13px; }
+    .download-menu a:hover { color:var(--text); background:rgba(79,163,255,.12); }
     .language-toggle { border:1px solid var(--line); min-width:42px; text-align:center; }
     main { min-height:calc(100vh - 76px); }
     .page { display:none; padding:78px 0 110px; animation:appear .35s ease; }
@@ -128,7 +135,7 @@
     .empty { grid-column:1/-1; padding:35px; border:1px dashed var(--line); border-radius:14px; color:var(--muted); text-align:center; }
     @media (max-width:850px) { .hero-grid,.about-grid,.contact-grid { grid-template-columns:1fr; gap:35px; } .hero-visual { min-height:400px; } .grid { grid-template-columns:repeat(2,1fr); } .timeline:before { left:8px; } .timeline-item,.timeline-item:nth-child(even) { width:100%; margin-left:0; padding:0 0 28px 35px; } .timeline-dot,.timeline-item:nth-child(even) .timeline-dot { left:0; right:auto; } }
     @media (max-width:1050px) { .stats { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:600px) { .shell { width:min(100% - 28px,1180px); } .nav-inner { align-items:flex-start; flex-direction:column; padding:14px 0; gap:10px; } .nav-links { width:100%; } .nav-download { margin-left:0; } .page { padding:55px 0 80px; } h1 { font-size:55px; } .stats,.grid { grid-template-columns:1fr; } .section-head { display:block; } .section-head p { margin-top:15px; } .photo-frame { width:74%; } }
+    @media (max-width:600px) { .shell { width:min(100% - 28px,1180px); } .nav-inner { align-items:flex-start; flex-direction:column; padding:14px 0; gap:10px; } .nav-links { width:100%; } .nav-download { margin-left:0; } .download-menu { position:fixed; left:14px; right:14px; top:120px; } .page { padding:55px 0 80px; } h1 { font-size:55px; } .stats,.grid { grid-template-columns:1fr; } .section-head { display:block; } .section-head p { margin-top:15px; } .photo-frame { width:74%; } }
   </style>
 </head>
 <body>
@@ -142,7 +149,13 @@
         <button class="nav-link" data-page="portfolio">Proyectos</button>
         <button class="nav-link" data-page="about">Sobre mí</button>
         <button class="nav-link" data-page="contact">Contacto</button>
-        <a class="nav-link nav-download" href="assets/CV-Jeisson-Camilo-Sanchez.pdf">Descargar CV ↓</a>
+        <details class="nav-download-menu">
+          <summary class="nav-link nav-download">Descargar CV ↓</summary>
+          <div class="download-menu">
+            <a href="assets/CV-Jeisson-Camilo-Sanchez.pdf" download data-download-standard>CV visual (PDF)</a>
+            <a href="assets/Jeisson_Camilo_Sanchez_CV_ATS.pdf" download data-download-ats>CV ATS (PDF)</a>
+          </div>
+        </details>
         <button class="nav-link language-toggle" type="button" data-language-toggle aria-label="Cambiar idioma">EN</button>
       </nav>
     </div>
@@ -155,7 +168,7 @@
           <h1><span class="hero-prefix">Soy un líder de</span><br><span class="type-line hero-type" id="typeLine">Tecnología, datos y BI.</span></h1>
           <p class="lead">Conecto estrategia, equipos y tecnología para desarrollar soluciones que generan resultados medibles.</p>
         </div>
-        <div class="hero-visual"><div class="photo-frame"><img class="photo" src="assets/Imagen%201.webp" alt="Camilo Sánchez"></div></div>
+        <div class="hero-visual"><div class="photo-frame"><img class="photo" src="assets/retrato-profesional.png" alt="Camilo Sánchez"></div></div>
       </div>
       <div class="stats"><div class="stat"><strong>10+</strong><span>años de experiencia</span></div><div class="stat"><strong>30+</strong><span>personas lideradas</span></div><div class="stat"><strong>100+</strong><span>procesos optimizados</span></div><div class="stat"><strong>40%</strong><span>ratio de eficiencia operativa</span></div></div>
     </section>
@@ -200,7 +213,7 @@
       </div>
     </section>
 
-    <section class="page" id="about"><div class="about-grid"><div><div class="eyebrow">Perfil profesional</div><h2>La tecnología importa cuando <span style="color:var(--blue)">mueve algo.</span></h2><p class="about-copy">Soy Jeisson Camilo Sánchez, Ingeniero de Software y líder de tecnología, datos y Business Intelligence. Durante más de diez años he trabajado en la intersección entre la operación y la tecnología: entendiendo problemas complejos, ordenando la información y construyendo soluciones que las personas realmente pueden usar.</p><p class="about-copy">Mi experiencia reúne liderazgo de equipos, desarrollo de software, administración de plataformas, analítica avanzada y automatización de procesos. He acompañado iniciativas de transformación digital en las que los indicadores dejan de ser reportes aislados y se convierten en una forma concreta de tomar mejores decisiones.</p><p class="about-copy">Me interesa especialmente el gobierno de datos porque conecta la calidad técnica con la responsabilidad del negocio: saber qué información existe, quién la necesita, cómo se protege y cómo puede generar valor. También disfruto traducir conversaciones entre áreas técnicas y no técnicas para que una estrategia se convierta en ejecución.</p><p class="about-copy">Actualmente estoy enfocado en seguir creciendo como Technology & Data Leader, creando equipos más autónomos, procesos más claros y plataformas que permitan avanzar con confianza. Vivo en Medellín, Colombia, y estoy abierto a conversaciones donde la tecnología pueda producir un cambio significativo.</p></div><div class="about-photo-side"><img class="about-photo" src="assets/Imagen%201.webp" alt="Camilo Sánchez"></div></div></section>
+    <section class="page" id="about"><div class="about-grid"><div><div class="eyebrow">Perfil profesional</div><h2>La tecnología importa cuando <span style="color:var(--blue)">mueve algo.</span></h2><p class="about-copy">Soy Jeisson Camilo Sánchez, Ingeniero de Software y líder de tecnología, datos y Business Intelligence. Durante más de diez años he trabajado en la intersección entre la operación y la tecnología: entendiendo problemas complejos, ordenando la información y construyendo soluciones que las personas realmente pueden usar.</p><p class="about-copy">Mi experiencia reúne liderazgo de equipos, desarrollo de software, administración de plataformas, analítica avanzada y automatización de procesos. He acompañado iniciativas de transformación digital en las que los indicadores dejan de ser reportes aislados y se convierten en una forma concreta de tomar mejores decisiones.</p><p class="about-copy">Me interesa especialmente el gobierno de datos porque conecta la calidad técnica con la responsabilidad del negocio: saber qué información existe, quién la necesita, cómo se protege y cómo puede generar valor. También disfruto traducir conversaciones entre áreas técnicas y no técnicas para que una estrategia se convierta en ejecución.</p><p class="about-copy">Actualmente estoy enfocado en seguir creciendo como Technology & Data Leader, creando equipos más autónomos, procesos más claros y plataformas que permitan avanzar con confianza. Vivo en Medellín, Colombia, y estoy abierto a conversaciones donde la tecnología pueda producir un cambio significativo.</p></div><div class="about-photo-side"><img class="about-photo" src="assets/retrato-profesional.png" alt="Camilo Sánchez"></div></div></section>
 
     <section class="page" id="contact"><div class="contact-grid"><div><div class="eyebrow">Hablemos</div><h2>Construyamos algo <span style="color:var(--blue)">relevante.</span></h2><p class="lead">Si tienes un reto de tecnología, datos o automatización, conversemos sobre cómo convertirlo en una solución clara y medible.</p><div class="contact-list"><div class="contact-item"><span class="contact-icon">@</span><div><small>Correo</small><a href="mailto:jeinnk1@hotmail.com">jeinnk1@hotmail.com</a></div></div><div class="contact-item"><span class="contact-icon">WA</span><div><small>WhatsApp</small><a href="https://wa.me/573193187250">+57 319 318 7250</a></div></div><div class="contact-item"><span class="contact-icon">in</span><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/camilo-s%C3%A1nchez-86b271163">Camilo Sánchez</a></div></div><div class="contact-item"><span class="contact-icon">⌖</span><div><small>Ubicación</small><span>Medellín, Colombia</span></div></div></div></div><form class="card" onsubmit="return false"><h3>Envíame un mensaje</h3><label><span>Nombre</span><input placeholder="Tu nombre" required></label><label><span>Correo</span><input type="email" placeholder="tu@correo.com" required></label><label><span>Mensaje</span><textarea placeholder="¿En qué te gustaría trabajar?"></textarea></label><button class="button primary" type="submit">Enviar mensaje <span>→</span></button><p class="subtle" style="font-size:12px;margin:14px 0 0">Prototipo visual. La conexión segura del formulario se define al aprobar el diseño.</p></form></div></section>
   </main>
@@ -228,7 +241,7 @@
       const translations = {
         es: {
           nav: ['Inicio','Experiencia','Certificaciones','Proyectos','Sobre mí','Contacto'],
-          download: 'Descargar CV ↓', language: 'EN',
+          download: 'Descargar CV ↓', downloadVisual: 'CV visual (PDF)', downloadAts: 'CV ATS (PDF)', language: 'EN',
           homeEyebrow: 'Jeisson Camilo Sánchez', homeTitle: 'Soy un líder de', homeLead: 'Conecto estrategia, equipos y tecnología para desarrollar soluciones que generan resultados medibles.', stats: ['años de experiencia','personas lideradas','procesos optimizados','ratio de eficiencia operativa'],
           experienceEyebrow: 'Trayectoria', experienceTitle: 'Experiencia', experienceAccent: 'profesional.', experienceIntro: 'Una línea de tiempo enfocada en evolución, liderazgo y resultados. Cada etapa se puede desplegar para conocer el contexto y el impacto.',
           credentialsEyebrow: 'Certificaciones', credentialsTitle: 'Certificaciones que', credentialsAccent: 'sustentan', credentialsSuffix: 'mi trabajo.', credentialsIntro: 'Filtra por especialidad y gira cada tarjeta para ver el año y la entidad que la certifica.',
@@ -239,7 +252,7 @@
         },
         en: {
           nav: ['Home','Experience','Certifications','Projects','About','Contact'],
-          download: 'Download CV ↓', language: 'ES',
+          download: 'Download CV ↓', downloadVisual: 'Visual CV (PDF)', downloadAts: 'ATS CV (PDF)', language: 'ES',
           homeEyebrow: 'Jeisson Camilo Sánchez', homeTitle: 'I am a leader in', homeLead: 'I connect strategy, teams and technology to build solutions that deliver measurable results.', stats: ['years of experience','people managed','optimized processes','operational efficiency ratio'],
           experienceEyebrow: 'Career', experienceTitle: 'Professional', experienceAccent: 'experience.', experienceIntro: 'A timeline focused on growth, leadership and results. Expand each stage to explore its context and impact.',
           credentialsEyebrow: 'Certifications', credentialsTitle: 'Certifications that', credentialsAccent: 'support', credentialsSuffix: 'my work.', credentialsIntro: 'Filter by specialty and flip each card to see the year and certifying institution.',
@@ -254,7 +267,7 @@
       function applyLanguage(lang) {
         const t = translations[lang]; document.documentElement.lang = lang;
         document.querySelectorAll('.nav-link[data-page]').forEach((node, index) => { node.textContent = t.nav[index]; });
-        set('.nav-download', t.download); set('[data-language-toggle]', t.language); document.querySelector('[data-language-toggle]').setAttribute('aria-label', lang === 'en' ? 'Change language' : 'Cambiar idioma'); set('#home .eyebrow', t.homeEyebrow); set('.hero-prefix', t.homeTitle); set('#home .lead', t.homeLead); document.querySelectorAll('#home .stat span').forEach((node, index) => { node.textContent = t.stats[index]; }); document.querySelectorAll('.toggle-detail').forEach(node => node.setAttribute('aria-label', lang === 'en' ? 'View details' : 'Ver detalle'));
+        set('.nav-download', t.download); set('[data-download-standard]', t.downloadVisual); set('[data-download-ats]', t.downloadAts); set('[data-language-toggle]', t.language); document.querySelector('[data-language-toggle]').setAttribute('aria-label', lang === 'en' ? 'Change language' : 'Cambiar idioma'); set('#home .eyebrow', t.homeEyebrow); set('.hero-prefix', t.homeTitle); set('#home .lead', t.homeLead); document.querySelectorAll('#home .stat span').forEach((node, index) => { node.textContent = t.stats[index]; }); document.querySelectorAll('.toggle-detail').forEach(node => node.setAttribute('aria-label', lang === 'en' ? 'View details' : 'Ver detalle'));
         const experienceText = lang === 'en' ? {
           titles: ['Senior ICT Analyst','Automation & Improvement Lead','Senior Developer'], dates: ['2025 — Present','2019 — 2024','2013 — 2019'],
           details: [
