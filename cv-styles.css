@@ -1392,6 +1392,7 @@ footer p {
   html,
   body {
     margin: 0 !important;
+    overflow: hidden !important;
     background: var(--bg) !important;
     color: var(--text) !important;
   }
@@ -1718,8 +1719,10 @@ footer p {
   html,
   body {
     width: 210mm !important;
-    min-height: 297mm !important;
+    min-height: 0 !important;
+    height: auto !important;
     margin: 0 !important;
+    overflow: hidden !important;
     background: var(--bg) !important;
     color: var(--text) !important;
   }
@@ -2081,7 +2084,8 @@ footer p {
   html,
   body {
     width: 210mm !important;
-    min-height: 297mm !important;
+    min-height: 0 !important;
+    height: auto !important;
     margin: 0 !important;
     background: var(--bg) !important;
     color: var(--text) !important;
@@ -2096,7 +2100,8 @@ footer p {
   .print-resume {
     display: block !important;
     width: 210mm !important;
-    min-height: 297mm !important;
+    min-height: 0 !important;
+    height: auto !important;
     padding: 9mm 10mm !important;
     background: var(--bg) !important;
     color: var(--text) !important;
@@ -2232,6 +2237,32 @@ footer p {
   .print-block {
     margin-bottom: 4.5mm !important;
     break-inside: avoid !important;
+  }
+
+  .print-block.print-cases-section {
+    margin-top: 2mm !important;
+    margin-bottom: 0 !important;
+    break-inside: auto !important;
+  }
+
+  .print-block.print-cases-section .print-cases {
+    gap: 1.5mm !important;
+    padding-top: 1.5mm !important;
+  }
+
+  .print-block.print-cases-section .print-cases article {
+    padding: 1.5mm !important;
+  }
+
+  .print-block.print-cases-section .print-cases h3 {
+    font-size: 8.6px !important;
+    line-height: 1.1 !important;
+  }
+
+  .print-block.print-cases-section .print-cases p {
+    margin-top: 1.5mm !important;
+    font-size: 6.4px !important;
+    line-height: 1.15 !important;
   }
 
   .print-section-head {
