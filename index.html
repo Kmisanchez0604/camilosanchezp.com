@@ -93,7 +93,7 @@
     .stats { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; width:100%; margin-top:48px; }
     .stat { min-width:0; padding:24px 19px; border:1px solid rgba(157,176,201,.22); border-radius:16px; background:linear-gradient(145deg,rgba(16,33,58,.72),rgba(7,17,31,.64)); box-shadow:inset 0 1px 0 rgba(255,255,255,.035); }
     .stat strong { display:block; color:var(--blue); font-size:clamp(26px,2.4vw,38px); line-height:1; letter-spacing:-.05em; white-space:nowrap; }
-    .stat span { display:block; margin-top:13px; color:var(--muted); font-size:clamp(10px,1vw,13px); line-height:1.3; text-transform:uppercase; letter-spacing:.05em; }
+    .stat span { display:block; margin-top:13px; color:var(--muted); font-size:clamp(10px,1vw,13px); line-height:1.3; text-transform:uppercase; letter-spacing:.05em; overflow-wrap:anywhere; word-break:break-word; }
     .timeline { position:relative; max-width:900px; margin:50px auto 0; }
     .timeline:before { content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; background:linear-gradient(var(--blue),var(--line),transparent); }
     .timeline-item { position:relative; width:50%; padding:0 42px 42px 0; }
