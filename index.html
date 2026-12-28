@@ -333,5 +333,27 @@
       document.querySelector('[data-language-toggle]').addEventListener('click', () => applyLanguage(document.documentElement.lang === 'en' ? 'es' : 'en'));
     })();
   </script>
+  <script>
+    (() => {
+      const actionCopy = {
+        es: [
+          ['Coordiné la atención tecnológica para ventas, posventa, taller, administración, contaduría y tesorería, alineando prioridades con la operación.','Administré servidores Windows y bases SQL Server y PostgreSQL, dando seguimiento a rendimiento, disponibilidad y continuidad operativa.','Optimicé consultas e implementé procedimientos almacenados y migraciones para centralizar bases y reducir redundancia.','Diseñé reportes de ventas, productividad, rendimiento y gestión administrativa en Power BI, Excel, Report Builder y Looker Studio.','Implementé prácticas de gobierno de datos para definir responsables, fuentes confiables, reglas de uso y criterios de calidad.','Estandaricé indicadores y trazabilidad para reducir duplicidad y mejorar la consistencia de la analítica entre áreas.'],
+          ['Lideré un equipo de 35 personas entre coordinadores, analistas de datos senior y junior y desarrolladores.','Asigné recursos según capacidades, ocupación, habilidades y disponibilidad; participé en contratación y diseño de equipos para proyectos.','Dirigí el reporting y desarrollo de soluciones para toda la organización, incluyendo RPA, aplicaciones, ETL/ELT y envíos automatizados.','Coordiné dashboards y reportes para clientes externos, clientes internos y comités ejecutivos, conectando datos con decisiones operativas.','Implementé dailys, sprints y células especializadas para productos bancarios, cobranza y venta en frío, alineando capacidades y prioridades.','Generé 40% de eficiencia operativa mediante agentes de IA para cobros automatizados, reduje la rotación del 50% al 5% y eliminé penalizaciones por calidad.'],
+          ['Construí reportes corporativos con Power BI, Excel y SSRS para líderes operativos y seguimiento de resultados.','Gestioné consultas y estructuras en SQL Server para analizar indicadores críticos y mejorar la oportunidad de la información.','Automaticé procesos corporativos, monitoreé KPIs y habilité decisiones operativas con mejor aprovechamiento de la capacidad.']
+        ],
+        en: [
+          ['Coordinated technology support for sales, after-sales, workshop, administration, accounting and treasury, aligning priorities with operations.','Administered Windows servers and SQL Server and PostgreSQL databases, monitoring performance, availability and operational continuity.','Optimized queries and implemented stored procedures and migrations to centralize databases and reduce redundancy.','Designed sales, productivity, performance and management reports with Power BI, Excel, Report Builder and Looker Studio.','Implemented data governance practices defining owners, trusted sources, usage rules and quality criteria.','Standardized metrics and traceability to reduce duplication and improve analytics consistency across areas.'],
+          ['Led a 35-person team of coordinators, senior and junior data analysts and developers.','Allocated resources according to capacity, workload, skills and availability; participated in hiring and project team design.','Directed organization-wide reporting and solution delivery, including RPA, applications, ETL/ELT and automated notifications.','Coordinated dashboards and reports for external clients, internal clients and executive committees, connecting data with operating decisions.','Implemented dailys, sprints and specialized cells for banking products, collections and cold sales, aligning capabilities and priorities.','Generated 40% operational efficiency through AI collection agents, reduced turnover from 50% to 5% and eliminated reporting-quality penalties.'],
+          ['Built corporate reports with Power BI, Excel and SSRS for operational leaders and performance follow-up.','Managed SQL Server queries and structures to analyze critical indicators and improve information timeliness.','Automated corporate processes, monitored KPIs and enabled operational decisions with better capacity utilization.']
+        ]
+      };
+      function syncActionBullets() {
+        const copy = actionCopy[document.documentElement.lang] || actionCopy.es;
+        document.querySelectorAll('.experience-card .detail-list').forEach((list, index) => { list.innerHTML = copy[index].map(item => `<li>${item}</li>`).join(''); });
+      }
+      syncActionBullets();
+      document.querySelector('[data-language-toggle]')?.addEventListener('click', () => window.setTimeout(syncActionBullets, 0));
+    })();
+  </script>
 </body>
 </html>
