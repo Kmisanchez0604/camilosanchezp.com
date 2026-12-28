@@ -1115,6 +1115,18 @@ footer p {
     line-height: 1.42;
   }
 
+  .print-value-box ul {
+    margin: 8px 0 0;
+    padding-left: 14px;
+  }
+
+  .print-value-box li {
+    margin-top: 5px;
+    color: #40516a;
+    font-size: 8.6px;
+    line-height: 1.32;
+  }
+
   .print-impact {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1156,6 +1168,25 @@ footer p {
     display: grid;
     grid-template-columns: 1fr 220px;
     gap: 22px;
+  }
+
+  .print-cases-section {
+    margin-bottom: 4mm !important;
+    break-inside: avoid !important;
+  }
+
+  .print-cases-section .print-cases {
+    gap: 2.5mm !important;
+    padding-top: 2.5mm !important;
+  }
+
+  .print-cases-section .print-cases article {
+    padding: 2.5mm !important;
+  }
+
+  .print-cases-section .print-cases p {
+    font-size: 6.9px !important;
+    line-height: 1.25 !important;
   }
 
   .print-block {
