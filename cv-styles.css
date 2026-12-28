@@ -2195,6 +2195,7 @@ footer p {
     display: grid !important;
     grid-template-columns: 1fr 57mm !important;
     gap: 8mm !important;
+    break-inside: auto !important;
   }
 
   .print-block {
