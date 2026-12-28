@@ -1172,7 +1172,7 @@ footer p {
 
   .print-cases-section {
     margin-bottom: 4mm !important;
-    break-inside: avoid !important;
+    break-inside: auto !important;
   }
 
   .print-cases-section .print-cases {
